@@ -94,16 +94,7 @@ public class OrdenServicio
         // ── RESPONSABILIDAD 7: Enviar email ────────────────
         // (simulado — en producción usaría SmtpClient o SendGrid)
         string asunto = $"Confirmación de orden #{orden.Id} - FITLAB";
-        string cuerpo = $"Hola {orden.Cliente.Nombre},
-
-" +
-                        $"Tu orden ha sido confirmada.
-
-" +
-                        $"{contenidoFactura}
-
-" +
-                        "Gracias por ser parte de FITLAB.";
+        string cuerpo = $"Hola {orden.Cliente.Nombre}, Tu orden ha sido confirmada. {contenidoFactura} Gracias por ser parte de FITLAB.";
 
         Console.WriteLine($"[EMAIL] Para: {orden.Cliente.Email}");
         Console.WriteLine($"[EMAIL] Asunto: {asunto}");
