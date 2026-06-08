@@ -15,7 +15,14 @@ public class OrdenServicioTests : IDisposable
     public OrdenServicioTests()
     {
         OrdenServicio.LimpiarOrdenes();
-        _servicio = new OrdenServicio();
+        _servicio = new OrdenServicio(
+            new ValidadorOrden(),
+            new CalculadoraTotales(),
+            new AplicadorDescuentos(),
+            new GeneradorFactura(),
+            new RepositorioOrdenes(),
+            new ServicioNotificaciones()
+        );
     }
 
     public void Dispose() => OrdenServicio.LimpiarOrdenes();
